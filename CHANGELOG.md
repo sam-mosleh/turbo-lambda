@@ -1,6 +1,16 @@
 
 # CHANGELOG
 
+## v0.11.0 (2026-12-17)
+
+### Other
+
+* 🧑‍💻 Remove local db credentials ([`01fe3e7`](https://github.com/sam-mosleh/turbo-lambda/commit/01fe3e768fbbe37336323266e6296dc22304e58b))
+
+### Feature
+
+* ✨ Add support for logging dataclasses ([`dce094d`](https://github.com/sam-mosleh/turbo-lambda/commit/dce094da0e9ed45b70c6df7db20e60a3519708cc))
+
 ## v0.10.0 (2026-09-03)
 
 ### Other
