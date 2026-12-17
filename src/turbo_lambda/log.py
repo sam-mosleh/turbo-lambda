@@ -2,6 +2,7 @@ import annotationlib
 import base64
 import contextlib
 import contextvars
+import dataclasses
 import datetime
 import inspect
 import logging
@@ -13,7 +14,7 @@ from typing import TYPE_CHECKING, Any, overload
 
 import pydantic
 
-from turbo_lambda.schemas import IS_LAMBDA
+from turbo_lambda.schemas import IS_LAMBDA, DataclassProtocol
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Generator, Iterable
@@ -41,6 +42,8 @@ def _json_custom_default(value: Any) -> Any:
     match value:
         case pydantic.BaseModel():
             return value.model_dump(mode="json")
+        case DataclassProtocol():
+            return dataclasses.asdict(value)
         case datetime.datetime() | datetime.date():
             return value.isoformat()
         case uuid.UUID() | Enum():

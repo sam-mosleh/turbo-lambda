@@ -1,3 +1,4 @@
+import dataclasses
 import datetime
 import inspect
 import json
@@ -64,6 +65,10 @@ def test_logger_bind(logger_buffer: StringIO) -> None:
     class SampleClass(pydantic.BaseModel):
         s: str
 
+    @dataclasses.dataclass(frozen=True)
+    class D:
+        e: int
+
     msg, value1 = (
         "some message",
         "some value 1",
@@ -74,6 +79,7 @@ def test_logger_bind(logger_buffer: StringIO) -> None:
         uuid.uuid4(),
         E.B,
         b"a",
+        D(e=1234),
     ]
     partially_expected = {
         "message": msg,
@@ -84,6 +90,7 @@ def test_logger_bind(logger_buffer: StringIO) -> None:
             str(value2[2]),
             str(E.B),
             "YQ==",
+            {"e": value2[5].e},
         ],
     }
     with logger_bind(key1=SampleClass(s=value1)):

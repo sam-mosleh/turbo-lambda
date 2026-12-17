@@ -9,10 +9,12 @@ from typing import (
     TYPE_CHECKING,
     Annotated,
     Any,
+    ClassVar,
     Literal,
     NewType,
     Protocol,
     TypedDict,
+    runtime_checkable,
 )
 from urllib.parse import urlencode
 
@@ -20,10 +22,18 @@ import annotated_types
 import pydantic
 from pydantic_core import CoreSchema, core_schema
 
+if TYPE_CHECKING:
+    import dataclasses
+
 IS_LAMBDA = os.environ.get("AWS_EXECUTION_ENV", "").startswith("AWS_Lambda_")
 EventType = NewType("EventType", dict[str, Any])
 _ROUTE_ARN_PATTERN_STR = r"^arn:aws:execute-api:(?P<region>[a-zA-Z0-9-]+):(?P<account_id>\d+):(?P<api_id>[a-zA-Z0-9]+)/(?P<stage>[^/]+)/(?P<method>[A-Z]+)/(?P<resource_path>.*)$"
 _ROUTE_ARN_PATTERN = re.compile(_ROUTE_ARN_PATTERN_STR)
+
+
+@runtime_checkable
+class DataclassProtocol(Protocol):
+    __dataclass_fields__: ClassVar[dict[str, dataclasses.Field[Any]]]
 
 
 class _OnErrorNone:
