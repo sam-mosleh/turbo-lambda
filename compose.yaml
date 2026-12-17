@@ -6,7 +6,7 @@ services:
     ports:
       - 5432:5432
     environment:
-      - POSTGRES_PASSWORD=superpassword
+      - POSTGRES_HOST_AUTH_METHOD=trust
     volumes:
       - ./containers/db/postgresql.conf:/etc/postgresql/postgresql.conf
     # tmpfs:
@@ -24,5 +24,4 @@ services:
       - PGADMIN_CONFIG_MASTER_PASSWORD_REQUIRED=False
       - PGADMIN_CONFIG_CONSOLE_LOG_LEVEL=0
     volumes:
-      - ./containers/pgadmin/pgpass:/pgpass
       - ./containers/pgadmin/servers.json:/pgadmin4/servers.json

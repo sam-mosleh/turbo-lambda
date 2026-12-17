@@ -21,7 +21,6 @@ def db() -> Generator[psycopg.Connection[dict[str, Any]]]:
     with psycopg.connect(
         host=settings.DB_HOST,
         user=settings.DB_USER,
-        password=settings.DB_PASSWORD,
         dbname=settings.DB_NAME,
         autocommit=True,
         connect_timeout=settings.DB_CONNECT_TIMEOUT,
@@ -36,7 +35,6 @@ def db() -> Generator[psycopg.Connection[dict[str, Any]]]:
     with psycopg.connect(
         host=settings.DB_HOST,
         user=settings.DB_USER,
-        password=settings.DB_PASSWORD,
         dbname=test_db_name,
         autocommit=True,
         connect_timeout=settings.DB_CONNECT_TIMEOUT,
